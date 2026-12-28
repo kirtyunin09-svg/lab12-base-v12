@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание расписания | Валидация форм</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1 class="container__title">Создание расписания</h1>
+
+        <form class="form" id="schedule-form" novalidate>
+            <div class="form-field">
+                <label class="form-field__label" for="scheduleName">Название расписания</label>
+                <input class="form-field__input" type="text" id="scheduleName"
+                    name="scheduleName" required minlength="3" maxlength="50"
+                    placeholder="Например, Ночная смена">
+                <span class="form-field__error" id="scheduleName-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="startTime">Время начала</label>
+                <input class="form-field__input" type="time" id="startTime"
+                    name="startTime" required>
+                <span class="form-field__error" id="startTime-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="period">Период (дней)</label>
+                <input class="form-field__input" type="number" id="period"
+                    name="period" required min="1" max="365" step="1"
+                    placeholder="От 1 до 365">
+                <span class="form-field__error" id="period-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="email">Email ответственного</label>
+                <input class="form-field__input" type="email" id="email"
+                    name="email" required placeholder="operator@example.ru">
+                <span class="form-field__error" id="email-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Отправить</button>
+                <button class="btn btn--secondary" type="reset">Сбросить</button>
+            </div>
+
+            <p class="form-status" id="form-status" role="status"></p>
+        </form>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
